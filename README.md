@@ -1,192 +1,239 @@
+
 # Speech AI Model Fine-Tuning Platform
 
 ### A Unified Environment for Custom STT and TTS Model Training
 
-🚧 **Project Status: Actively Under Development**
+<p align="center">
+  <b>Speech-to-Text | Text-to-Speech | Dataset Engineering | Model Evaluation</b>
+</p>
+
+<p align="center">
+  A developer-focused platform for preparing speech datasets, fine-tuning pretrained speech models, evaluating experiments, and managing customized speech models.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Status-Under%20Development-orange" />
+  <img src="https://img.shields.io/badge/Python-AI%20Backend-blue" />
+  <img src="https://img.shields.io/badge/Domain-Speech%20AI-purple" />
+  <img src="https://img.shields.io/badge/ML-Model%20Fine--Tuning-green" />
+</p>
+
+---
 
 ## Overview
 
-Speech AI Model Fine-Tuning Platform is designed to help developers and AI engineers customize pretrained speech models using their own audio datasets.
+Speech AI Model Fine-Tuning Platform is designed to provide a centralized environment for customizing pretrained speech recognition and speech synthesis models using custom audio datasets.
 
-The platform focuses exclusively on two major areas of Speech AI:
+The platform focuses on two major areas:
 
-- **Speech-to-Text (STT):** Fine-tuning speech recognition models using audio recordings and verified transcripts.
-- **Text-to-Speech (TTS):** Fine-tuning speech synthesis models using voice recordings and matching text transcripts.
+1. **Speech-to-Text (STT):** Customize speech recognition models using audio recordings and verified transcripts.
+2. **Text-to-Speech (TTS):** Customize speech synthesis models using voice recordings and corresponding text transcripts.
 
-The goal is to provide an integrated workflow for dataset preparation, model configuration, training experiments, evaluation, and model management.
+The goal is to simplify the complete speech model development lifecycle, from dataset preparation to training, evaluation, and checkpoint management.
 
 ## Vision
 
-Build a developer-focused platform that simplifies the process of creating customized speech recognition and speech synthesis models.
+Build an integrated Speech AI development environment that makes custom speech model experimentation more accessible to developers and AI engineers.
 
 ## Core Modules
 
 ### 1. STT Fine-Tuning Studio
 
-A dedicated environment for customizing pretrained speech recognition models.
+A dedicated workspace for speech recognition model customization.
 
 Planned capabilities:
-- Upload audio and corresponding transcripts.
-- Validate audio and transcript quality.
-- Prepare training, validation, and test datasets.
-- Configure compatible pretrained STT models.
-- Run fine-tuning experiments.
-- Monitor training metrics.
-- Evaluate Word Error Rate (WER) and Character Error Rate (CER).
-- Manage and export model checkpoints.
 
-Potential model family: Whisper and other compatible trainable STT models.
+- Upload audio recordings and transcripts
+- Audio format and quality validation
+- Transcript verification
+- Dataset preprocessing
+- Model configuration
+- Fine-tuning experiments
+- Training progress monitoring
+- Word Error Rate (WER) evaluation
+- Character Error Rate (CER) evaluation
+- Checkpoint management
+
+Potential model families:
+- Whisper
+- Other compatible pretrained STT architectures
 
 ### 2. TTS Fine-Tuning Studio
 
-A dedicated environment for customizing pretrained speech synthesis models.
+A workspace for customizing text-to-speech models.
 
 Planned capabilities:
-- Upload voice recordings and matching transcripts.
-- Organize datasets by speaker.
-- Validate audio quality and transcript alignment.
-- Configure compatible pretrained TTS models.
-- Run fine-tuning experiments.
-- Generate sample speech.
-- Compare generated and reference audio.
-- Evaluate speech quality.
-- Export model checkpoints.
 
-Potential model family: F5-TTS and other compatible trainable TTS models.
+- Upload voice recordings
+- Manage speaker datasets
+- Associate audio with transcripts
+- Audio quality validation
+- Dataset preprocessing
+- Model configuration
+- Fine-tuning experiments
+- Generated speech previews
+- Reference and generated audio comparison
+- Speech quality evaluation
+- Model checkpoint export
 
-Voice recordings must be used with appropriate speaker consent and authorization.
+Potential model families:
+- F5-TTS
+- Other compatible pretrained TTS architectures
 
-### 3. Dataset Manager
+Voice recordings must only be used with appropriate speaker consent and authorization.
 
-A centralized system for organizing and preparing speech datasets.
+### 3. Speech Dataset Manager
+
+A centralized environment for speech dataset engineering.
 
 Planned capabilities:
-- Audio dataset uploads.
-- Transcript management.
-- Audio metadata inspection.
-- Sample-rate and duration validation.
-- Audio segmentation and preprocessing.
-- Dataset quality checks.
-- Training, validation, and test splits.
-- Dataset version management.
+
+- Audio dataset uploads
+- Transcript management
+- Audio metadata inspection
+- Sample-rate validation
+- Duration validation
+- Audio segmentation
+- Noise and silence preprocessing
+- Dataset quality checks
+- Training, validation and test splits
+- Dataset version management
 
 ### 4. Training Center
 
-A centralized environment for managing training experiments.
+Manage and monitor model training experiments.
 
 Planned capabilities:
-- Training configuration.
-- Experiment management.
-- Training job monitoring.
-- Training logs and metrics.
-- GPU worker management.
-- Checkpoint management.
 
-### 5. Evaluation Lab
+- Training configuration
+- Experiment management
+- Training job execution
+- Training logs and metrics
+- GPU worker management
+- Checkpoint management
+- Experiment comparison
+- Training status monitoring
 
-A workspace for measuring the performance of customized speech models.
+### 5. Model Evaluation Center
+
+Evaluate speech model performance.
 
 **STT Evaluation**
-- Word Error Rate (WER).
-- Character Error Rate (CER).
-- Reference and predicted transcript comparison.
-- Error analysis.
+- Word Error Rate (WER)
+- Character Error Rate (CER)
+- Transcript accuracy
+- Evaluation dataset comparison
 
 **TTS Evaluation**
-- Generated audio playback.
-- Reference audio comparison.
-- Speech quality assessment.
-- Human evaluation.
+- Speech quality assessment
+- Audio sample comparison
+- Speaker similarity assessment
+- Pronunciation and intelligibility review
 
 ### 6. Model Registry
 
-A centralized place for managing trained model versions.
+A centralized location for managing customized speech models.
 
 Planned capabilities:
-- Model version tracking.
-- Training configuration history.
-- Checkpoint storage.
-- Evaluation results.
-- Model artifacts and export.
-- Experiment lineage.
 
-## Architecture
-
-```mermaid
-flowchart TD
-    U[Developer] --> UI[Speech AI Platform]
-    UI --> D[Dataset Manager]
-
-    D --> SP[STT Dataset Pipeline]
-    D --> TP[TTS Dataset Pipeline]
-
-    SP --> ST[STT Fine-Tuning]
-    TP --> TT[TTS Fine-Tuning]
-
-    ST --> SM[Customized STT Model]
-    TT --> TM[Customized TTS Model]
-
-    SM --> E[Evaluation Lab]
-    TM --> E
-
-    E --> R[Model Registry]
-    R --> X[Model Checkpoints and Export]
-```
+- Model version management
+- Training checkpoint storage
+- Experiment metadata
+- Model configuration tracking
+- Model export
+- Model artifact organization
 
 ## Technology Stack
 
-| Layer | Technologies |
-|---|---|
-| Programming Language | Python |
-| Backend | FastAPI |
-| Deep Learning | PyTorch |
-| Model Ecosystem | Hugging Face Transformers |
-| STT Models | Whisper-compatible architectures |
-| TTS Models | F5-TTS-compatible architectures |
-| Audio Processing | FFmpeg, Librosa, Torchaudio, SoundFile |
-| Frontend | Next.js, React, TypeScript |
-| Data Storage | PostgreSQL, Object Storage |
+- **Backend:** Python, FastAPI
+- **Machine Learning:** PyTorch
+- **Model Ecosystem:** Hugging Face Transformers
+- **STT:** Whisper and compatible architectures
+- **TTS:** F5-TTS and compatible architectures
+- **Audio Processing:** FFmpeg
+- **Frontend:** Next.js, React, TypeScript
+- **Infrastructure:** Docker, Docker Compose
 
-## Important Technical Distinction
+## High-Level Workflow
 
-This platform focuses on actual model fine-tuning rather than simply connecting to hosted speech APIs.
+```text
+Audio Dataset
+      |
+      v
+Dataset Upload
+      |
+      v
+Audio Validation
+      |
+      v
+Transcript Validation
+      |
+      v
+Preprocessing
+      |
+      v
+Dataset Preparation
+      |
+      v
+Model Configuration
+      |
+      v
+Fine-Tuning Experiment
+      |
+      v
+Model Evaluation
+      |
+      v
+Checkpoint Management
+      |
+      v
+Model Export
+```
 
-Using an STT or TTS API provides speech inference, but does not automatically modify the underlying model weights.
+## Repository Structure
 
-Actual fine-tuning requires:
-- Compatible pretrained model weights.
-- Properly prepared training datasets.
-- Training and validation pipelines.
-- Sufficient compute resources.
-- Evaluation using independent test data.
-
-STT and TTS may require different audio preprocessing and training configurations.
+```text
+.
+├── backend/
+├── frontend/
+├── .vscode/
+├── .dockerignore
+├── .env.example
+├── .gitignore
+├── LICENSE
+├── compose.yaml
+└── README.md
+```
 
 ## Development Roadmap
 
-- [ ] Speech AI platform foundation
-- [ ] STT dataset management
-- [ ] TTS dataset management
-- [ ] Audio preprocessing pipelines
-- [ ] Transcript validation
-- [ ] Pretrained STT model integration
-- [ ] Pretrained TTS model integration
-- [ ] Fine-tuning workflows
-- [ ] Training monitoring
-- [ ] STT and TTS evaluation
-- [ ] Model registry
-- [ ] Model checkpoint export
+- [x] Establish backend and frontend project structure
+- [x] Set up containerized development configuration
+- [ ] Implement dataset management
+- [ ] Implement audio preprocessing workflows
+- [ ] Integrate compatible STT model training
+- [ ] Integrate compatible TTS model training
+- [ ] Build experiment monitoring
+- [ ] Implement WER and CER evaluation
+- [ ] Implement speech quality evaluation
+- [ ] Develop model registry and export workflows
 
-## Current Development Status
+## Project Status
 
-The project is actively under development. Dataset management, training infrastructure, model integrations, and evaluation workflows are being developed incrementally.
+🚧 Actively under development.
 
-The roadmap describes planned capabilities and does not imply that all training pipelines are already operational.
+Training, evaluation and model export capabilities should be considered planned until implemented and validated.
 
-## Long-Term Goal
+## Author
 
-Create a practical Speech AI development environment where developers can fine-tune, evaluate, manage, and export customized STT and TTS models using their own authorized datasets.
+**Durga Gowtham Dangeti**
 
-## Repository
+Python Backend Developer | AI | Speech Technology
 
-[View on GitHub](https://github.com/gowthamdangeti/Speech-AI-Model-Fine-Tuning-Platform)
+- GitHub: https://github.com/gowthamdangeti
+
+---
+
+<p align="center">
+  Engineering customized speech intelligence through model fine-tuning.
+</p>
